@@ -1,0 +1,43 @@
+= module Enumerable examples
+    %w{ant bear cat}.all? {|word| word.length >= 3}   #=> true
+    %w{ant bear cat}.all? {|word| word.length >= 4}   #=> false
+    [ nil, true, 99 ].all?                            #=> false
+--------------------------------------------------------------------
+    %w{ant bear cat}.any? {|word| word.length >= 3}   #=> true
+    %w{ant bear cat}.any? {|word| word.length >= 4}   #=> true
+    [ nil, true, 99 ].any?                            #=> true
+--------------------------------------------------------------------
+    [3,1,4,1,5,9,2,6,5,3,5].chunk {|n| n.even?}.each {|even, ary| p [even, ary]}
+
+    open("/usr/share/dict/words", "r:iso-8859-1") {|f|
+      f.chunk {|line| line.ord }.each {|ch, lines| p [ch.chr, lines.length] }
+    }
+
+    sep = "-"*72 + "\n"
+    IO.popen("svn log README") {|f|
+      f.chunk {|line|
+        line != sep || nil
+      }.each {|_, lines|
+      pp lines
+      }
+    }
+
+    File.foreach("README").chunk {|line|
+      /\A\s*\z/ !~ line || nil
+      }.each {|_, lines|
+      pp lines
+    }
+
+    pat = /\A[A-Z][A-Za-z0-9_]+\#/
+    open(filename) {|f|
+      f.chunk {|line| pat =~ line ? $& : :_alone }.each {|key, lines|
+        if key != :_alone then
+          print lines.sort.join('')
+        else
+          print lines.join('')
+        end
+      }
+    }
+----------------------------------------------------------------------
+    (1..4).collect {|i| i*i }   #=> [1, 4, 9, 16]
+    (1..4).collect { "cat"  }   #=> ["cat", "cat", "cat", "cat"]
