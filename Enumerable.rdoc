@@ -1,8 +1,10 @@
 = module Enumerable examples
 --------------------------------------------------------------------
-(({%w{ant bear cat}.all? {|word| word.length >= 3}   #=> true}))
+```ruby
+    %w{ant bear cat}.all? {|word| word.length >= 3}   #=> true
     %w{ant bear cat}.all? {|word| word.length >= 4}   #=> false
     [ nil, true, 99 ].all?                            #=> false
+```
 --------------------------------------------------------------------
     %w{ant bear cat}.any? {|word| word.length >= 3}   #=> true
     %w{ant bear cat}.any? {|word| word.length >= 4}   #=> true
