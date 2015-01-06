@@ -18,8 +18,8 @@ books[:matz] = "The Ruby Language"
 books[:black] = "The Well-Grounded Rubyist"
 
 class Book 
-  attr_reader :author, :title def 
-  initialize(author, title) 
+  attr_reader :author, :title 
+  def initialize(author, title) 
     @author = author 
     @title = title 
   end 
