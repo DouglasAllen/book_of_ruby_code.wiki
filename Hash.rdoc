@@ -44,6 +44,130 @@ reviews[book1] = 'Great reference!'
 reviews[book2] = 'Nice and compact!' 
 reviews.length #=> 1
 
+puts Hash["a", 100, "b", 200].inspect #=> {"a"=>100, "b"=>200} 
+puts Hash[ [ ["a", 100], ["b", 200] ] ].inspect #=> {"a"=>100, "b"=>200} 
+puts Hash["a" => 100, "b" => 200].inspect #=> {"a"=>100, "b"=>200}
 
+h = Hash.new("Go Fish") 
+h["a"] = 100 
+h["b"] = 200 
+puts h["a"].inspect #=> 100 
+puts h["c"].inspect #=> "Go Fish"
+
+puts h["c"].upcase!.inspect #=> "GO FISH" 
+puts h["d"].inspect #=> "GO FISH" 
+puts h.keys.inspect #=> ["a", "b"]
+
+h = Hash.new { |hash, key| hash[key] = "Go Fish: #{key}" } 
+puts h["c"].inspect #=> "Go Fish: c" 
+puts h["c"].upcase!.inspect #=> "GO FISH: C" 
+puts h["d"].inspect #=> "Go Fish: d" 
+puts h.keys.inspect #=> ["c", "d"]
+
+puts Hash.try_convert({1=>2}).inspect # => {1=>2} 
+puts Hash.try_convert("1=>2").inspect # => nil
+
+h1 = { "a" => 1, "c" => 2 } 
+h2 = { 7 => 35, "c" => 2, "a" => 1 } 
+h3 = { "a" => 1, "c" => 2, 7 => 35 } 
+h4 = { "a" => 1, "d" => 2, "f" => 35 } 
+puts (h1 == h2).inspect #=> false 
+puts (h2 == h3).inspect #=> true 
+puts (h3 == h4).inspect #=> false
+
+h = { "a" => 100, "b" => 200 } 
+puts h["a"] #=> 100 
+puts h["c"] #=> nil
+
+h = { "a" => 100, "b" => 200 } 
+h["a"] = 9 
+h["c"] = 4 
+puts h.inspect #=> {"a"=>9, "b"=>200, "c"=>4} 
+puts h.store("d", 42).inspect #=> {"a"=>9, "b"=>200, "c"=>4, "d"=>42}
+
+a = "a" 
+b = "b".freeze 
+h = { a => 100, b => 200 } 
+puts (h.key(100).equal? a).inspect #=> false 
+puts (h.key(200).equal? b).inspect #=> true
+
+h = {"colors" => ["red", "blue", "green"], "letters" => ["a", "b", "c" ]} 
+puts h.assoc("letters").inspect #=> ["letters", ["a", "b", "c"]] 
+puts h.assoc("foo").inspect #=> nil
+
+h = { "a" => 100, "b" => 200 } 
+puts h.inspect #=> {"a"=>100, "b"=>200} 
+puts h.clear.inspect #=> {}
+
+h1 = { "a" => 100, "b" => 200, :c => "c" } 
+puts h1["a"].inspect #=> 100 
+puts h1.compare_by_identity 
+puts h1.compare_by_identity? #=> true 
+puts h1["a"].inspect #=> nil # different objects. 
+puts h1[:c].inspect #=> "c" # same symbols are all same.
+
+h = Hash.new 
+puts h.inspect #=> {} 
+puts h.default.inspect #=> nil 
+puts h.default(2).inspect #=> nil
+
+h = Hash.new("cat") 
+puts h.inspect #=> {} 
+puts h.default.inspect #=> "cat" 
+puts h.default(2).inspect #=> "cat"
+
+h = Hash.new {|h,k| h[k] = k.to_i*10} 
+puts h.inspect #=> {} 
+puts h.default.inspect #=> nil 
+puts h.default(2).inspect #=> 20
+
+h = { "a" => 100, "b" => 200 } 
+h.default = "Go fish" 
+puts h["a"].inspect #=> 100 
+puts h["z"].inspect #=> "Go fish"
+
+h = Hash.new {|h,k| h[k] = k*k } 
+puts h.inspect #=> {} 
+p = h.default_proc  
+a = [] 
+puts a.inspect #=> [] 
+p.call(a, 2) 
+puts a.inspect #=> [nil, nil, 4]
+
+h.default_proc = proc do |hash, key| 
+  hash[key] = key + key 
+end 
+puts h[2].inspect #=> 4 
+puts h["cat"].inspect #=> "catcat"
+
+h = { "a" => 100, "b" => 200 } 
+puts h.delete("a").inspect #=> 100 
+puts h.delete("z").inspect #=> nil 
+puts h.delete("z") { |el| "#{el} not found" }.inspect #=> "z not found"
+
+h = { "a" => 100, "b" => 200, "c" => 300 } 
+puts h.delete_if {|key, value| key >= "b" }.inspect #=> {"a"=>100}
+
+h.each {|key, value| puts "#{key} is #{value}" }
+
+h.each_key {|key| puts key }
+
+h.each_pair {|key, value| puts "#{key} is #{value}" }
+
+h.each_value {|value| puts value }
+
+puts {}.empty? #=> true
+
+puts h.fetch("a").inspect #=> 100 
+puts h.fetch("z", "go fish").inspect #=> "go fish" 
+puts h.fetch("z") { |el| "go fish, #{el}"}.inspect #=> "go fish, z"
+# puts h.fetch("z").inspect
+
+a = {1=> "one", 2 => [2,"two"], 3 => "three"} 
+puts a.flatten.inspect # => [1, "one", 2, [2, "two"], 3, "three"] 
+puts a.flatten(2).inspect # => [1, "one", 2, 2, "two", 3, "three"]
+
+puts h.has_key?("a").inspect #=> true 
+puts h.has_key?("z").inspect #=> false
 ```
 -------------------------------------------
