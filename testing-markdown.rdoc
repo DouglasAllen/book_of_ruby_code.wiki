@@ -1,0 +1,30 @@
+===
+
+   Rubylearning Day 02
+   
+#------------------------------------------------------------------
+```Ruby
+    require 'sinatra'
+ 
+    get '/' do
+ 
+     'Hello Rubyists'
+   
+    end
+```
+#------------------------------------------------------------------
+```Ruby
+     require 'sinatra'
+ 
+     before do
+ 
+       set :display_string, 'Welcome from RubyLearning again!'
+ 
+     end
+ 
+     get '/' do
+ 
+       settings.display_string
+   
+     end
+```
