@@ -1,1 +1,16 @@
-=== Hash examples
+=== class Hash examples
+------------------------------------------
+```Ruby
+grades = Hash.new
+grades = Hash.new(0)
+grades = {"Timmy Doe" => 8} 
+grades.default = 0
+grades = { "Jane Doe" => 10, "Jim Doe" => 6 }
+grades["Dorothy Doe"] = 9
+puts grades["Jane Doe"] # => 10
+
+options = { :font_size => 10, :font_family => "Arial" }
+options = { font_size: 10, font_family: "Arial" }
+options[:font_size] # => 10
+-------------------------------------------
+```
