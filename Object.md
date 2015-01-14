@@ -3,7 +3,8 @@
 Object
 
 Object is the default root of all Ruby objects. 
-Object inherits from BasicObject which allows creating alternate object hierarchies.
+Object inherits from BasicObject 
+which allows creating alternate object hierarchies.
 Methods on Object are available to all classes unless explicitly overridden.
 
 Object mixes in the Kernel module, 
