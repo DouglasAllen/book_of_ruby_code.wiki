@@ -365,8 +365,8 @@ a << "z"
 
 # produces:
 
-prog.rb:3:in `<<': can't modify frozen Array (RuntimeError)
- from prog.rb:3
+#=> prog.rb:3:in `<<': can't modify frozen Array (RuntimeError)
+#   from prog.rb:3
 =begin
 Objects of the following classes are always frozen: 
 Fixnum, Bignum, Float, Symbol.
