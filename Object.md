@@ -50,51 +50,65 @@ To create a data section use __END__:
 ENV
 
     ENV is a Hash-like accessor for environment variables.
-
     See ENV (the class) for more details.
+
 FALSE
 
     An alias of false
+
 NIL
 
     An alias of nil
+
 RUBY_COPYRIGHT
 
     The copyright string for ruby
+
 RUBY_DESCRIPTION
 
     The full ruby version string, like ruby -v prints’
+
 RUBY_ENGINE
 
     The engine or interpreter this ruby uses.
+
 RUBY_PATCHLEVEL
 
     The patchlevel for this ruby. 
 If this is a development build of ruby the patchlevel will be -1
+
 RUBY_PLATFORM
 
     The platform for this ruby
+
 RUBY_RELEASE_DATE
 
     The date this ruby was released
+
 RUBY_REVISION
 
     The SVN revision for this ruby.
+
 RUBY_VERSION
 
     The running version of ruby
+
 STDERR
 
     Holds the original stderr
+
 STDIN
 
     Holds the original stdin
+
 STDOUT
 
     Holds the original stdout
+
 TOPLEVEL_BINDING
 
     The Binding of the top level scope
+
 TRUE
 
     An alias of true
@@ -104,6 +118,7 @@ obj !~ other → true or false
 
 Returns true if two objects do not match (using the =~ method), 
 otherwise false.
+
 obj <=> other → 0 or nil
 
 Returns 0 if obj and other are the same object or obj == other, 
@@ -120,16 +135,19 @@ Nil means the two values could not be compared.
 
 When you define <=>, 
 you can include Comparable to gain the methods <=, <, ==, >=, > and between?.
+
 obj === other → true or false
 
 Case Equality – For class Object, 
 effectively the same as calling #==, 
 but typically overridden by descendants 
 to provide meaningful semantics in case statements.
+
 obj =~ other → nil
 
 Pattern Match—Overridden by descendants 
 (notably Regexp and String) to provide meaningful pattern-match semantics.
+
 class → class
 
 Returns the class of obj. 
@@ -138,6 +156,7 @@ as class is also a reserved word in Ruby.
 =end
 1.class      #=> Fixnum
 self.class   #=> Object
+
 =begin
 clone → an_object
 
@@ -155,10 +174,12 @@ s2 = s1.clone       #=> #<Klass:0x401b3998 @str="Hello">
 s2.str[1,4] = "i"   #=> "i"
 s1.inspect          #=> "#<Klass:0x401b3a38 @str=\"Hi\">"
 s2.inspect          #=> "#<Klass:0x401b3998 @str=\"Hi\">"
+
 =begin
 This method may have class-specific behavior. 
 If so, that behavior will be documented under the 
 #initialize_copy method of the class.
+
 define_singleton_method(symbol, method) → new_method
 define_singleton_method(symbol) { block } → proc
 
@@ -182,6 +203,7 @@ A.who_am_i   # ==> "I am: A"
 guy = "Bob"
 guy.define_singleton_method(:hello) { "#{self}: Hello there!" }
 guy.hello    #=>  "Bob: Hello there!"
+
 =begin
 display(port=$>) → nil
 
@@ -201,6 +223,7 @@ puts
 # produces:
 
 1cat456
+
 =begin
 dup → an_object
 
@@ -240,6 +263,7 @@ s2.foo #=> "foo"
 
 s3 = s1.dup #=> #<Klass:0x401b3a38>
 s3.foo #=> NoMethodError: undefined method `foo' for #<Klass:0x401b3a38>
+
 =begin
 enum_for(method = :each, *args) → enum
 enum_for(method = :each, *args){|*args| block} → enum
@@ -264,6 +288,7 @@ enum.each { |b| puts b }
 # protect an array from being modified by some_method
 a = [1, 2, 3]
 some_method(a.to_enum)
+
 =begin
 It is typical to call #to_enum when defining methods for a generic 
 Enumerable, 
@@ -294,6 +319,7 @@ enum = (1..14).repeat(3)
   # => returns an Enumerator when called without a block
 enum.first(4) # => [1, 1, 1, 2]
 enum.size # => 42
+
 =begin
 obj == other → true or false
 equal?(other) → true or false
@@ -317,6 +343,7 @@ other = obj.dup
 obj == other      #=> true
 obj.equal? other  #=> false
 obj.equal? obj    #=> true
+
 =begin
 The eql? method returns true if obj and other refer to the same hash key. 
 This is used by Hash to test members for equality. 
@@ -329,6 +356,7 @@ but not across eql?, so:
 =end
 1 == 1.0     #=> true
 1.eql? 1.0   #=> false
+
 =begin
 extend(module, ...) → obj
 
@@ -350,6 +378,7 @@ k = Klass.new
 k.hello         #=> "Hello from Klass.\n"
 k.extend(Mod)   #=> #<Klass:0x401b3bc8>
 k.hello         #=> "Hello from Mod.\n"
+
 =begin
 freeze → obj
 
@@ -367,6 +396,7 @@ a << "z"
 
 #=> prog.rb:3:in `<<': can't modify frozen Array (RuntimeError)
 #   from prog.rb:3
+
 =begin
 Objects of the following classes are always frozen: 
 Fixnum, Bignum, Float, Symbol.
@@ -377,6 +407,7 @@ Returns the freeze status of obj.
 a = [ "a", "b", "c" ]
 a.freeze    #=> ["a", "b", "c"]
 a.frozen?   #=> true
+
 =begin
 hash → fixnum
 
@@ -419,6 +450,7 @@ class Bar
   end
 end
 Bar.new.inspect                  #=> "#<Bar:0x0300c868 @bar=1>"
+
 =begin
 instance_of?(class) → true or false
 
@@ -433,6 +465,7 @@ b = B.new
 b.instance_of? A   #=> false
 b.instance_of? B   #=> true
 b.instance_of? C   #=> false
+
 =begin
 instance_variable_defined?(symbol) → true or false
 instance_variable_defined?(string) → true or false
@@ -449,6 +482,7 @@ fred = Fred.new('cat', 99)
 fred.instance_variable_defined?(:@a)    #=> true
 fred.instance_variable_defined?("@b")   #=> true
 fred.instance_variable_defined?("@c")   #=> false
+
 =begin
 instance_variable_get(symbol) → obj
 instance_variable_get(string) → obj
@@ -469,6 +503,7 @@ end
 fred = Fred.new('cat', 99)
 fred.instance_variable_get(:@a)    #=> "cat"
 fred.instance_variable_get("@b")   #=> 99
+
 =begin
 instance_variable_set(symbol, obj) → obj
 instance_variable_set(string, obj) → obj
@@ -490,6 +525,7 @@ fred.instance_variable_set(:@a, 'dog')   #=> "dog"
 fred.instance_variable_set(:@c, 'cat')   #=> "cat"
 fred.inspect                             
 #=> "#<Fred:0x401b3da8 @a=\"dog\", @b=99, @c=\"cat\">"
+
 =begin
 instance_variables → array
 
@@ -504,6 +540,7 @@ class Fred
   end
 end
 Fred.new.instance_variables   #=> [:@iv]
+
 =begin
 is_a?(class) → true or false
 
@@ -527,6 +564,7 @@ b.kind_of? A       #=> true
 b.kind_of? B       #=> true
 b.kind_of? C       #=> false
 b.kind_of? M       #=> true
+
 =begin
 itself → an_object
 
@@ -534,6 +572,7 @@ Returns obj.
 =end
 string = 'my string' #=> "my string"
 string.itself.object_id == string.object_id #=> true
+
 =begin
 kind_of?(class) → true or false
 
@@ -557,6 +596,7 @@ b.kind_of? A       #=> true
 b.kind_of? B       #=> true
 b.kind_of? C       #=> false
 b.kind_of? M       #=> true
+
 =begin
 method(sym) → method
 
@@ -581,6 +621,7 @@ m.call   #=> "Hello, @iv = 99"
 l = Demo.new('Fred')
 m = l.method("hello")
 m.call   #=> "Hello, @iv = Fred"
+
 =begin
 methods(regular=true) → array
 
@@ -607,6 +648,7 @@ k.methods(false)   #=> [:singleton_method]
 module M123; def m123; end end
 k.extend M123
 k.methods(false)   #=> [:singleton_method]
+
 =begin
 nil? → true or false
 
@@ -614,6 +656,7 @@ Only the object nil responds true to nil?.
 =end
 Object.new.nil?   #=> false
 nil.nil?          #=> true
+
 =begin
 __id__ → integer
 object_id → integer
@@ -634,6 +677,7 @@ Object.new.object_id  == Object.new.object_id  # => false
 (21 * 2).object_id    == (21 * 2).object_id    # => true
 "hello".object_id     == "hello".object_id     # => false
 "hi".freeze.object_id == "hi".freeze.object_id # => true
+
 =begin
 private_methods(all=true) → array
 
@@ -668,6 +712,7 @@ When the method is identified by a string,
 the string is converted to a symbol.
 =end
 1.public_send(:puts, "hello")  # causes NoMethodError
+
 =begin
 remove_instance_variable(symbol) → obj
 
@@ -687,6 +732,7 @@ d = Dummy.new
 d.var      #=> 99
 d.remove   #=> 99
 d.var      #=> nil
+
 =begin
 respond_to?(symbol, include_all=false) → true or false
 respond_to?(string, include_all=false) → true or false
@@ -736,6 +782,7 @@ class Klass
 end
 k = Klass.new
 k.send :hello, "gentle", "readers"   #=> "Hello gentle readers"
+
 =begin
 singleton_class → class
 
@@ -749,6 +796,7 @@ If obj is a Fixnum or a Symbol, it raises a TypeError.
 Object.new.singleton_class  #=> #<Class:#<Object:0xb7ce1e24>>
 String.singleton_class      #=> #<Class:String>
 nil.singleton_class         #=> NilClass
+
 =begin
 singleton_method(sym) → method
 
@@ -770,6 +818,7 @@ end
 m = k.singleton_method(:hi)
 m.call   #=> "Hi, @iv = 99"
 m = k.singleton_method(:hello) #=> NameError
+
 =begin
 singleton_methods(all=true) → array
 
@@ -800,6 +849,7 @@ end
 Single.singleton_methods    #=> [:four]
 a.singleton_methods(false)  #=> [:two, :one]
 a.singleton_methods         #=> [:two, :one, :three]
+
 =begin
 taint → obj
 
@@ -837,6 +887,7 @@ in order to perform operations on intermediate results within the chain.
   .to_a                .tap {|x| puts "array: #{x.inspect}"}
   .select {|x| x%2==0} .tap {|x| puts "evens: #{x.inspect}"}
   .map {|x| x*x}       .tap {|x| puts "squares: #{x.inspect}"}
+
 =begin
 to_enum(method = :each, *args) → enum
 to_enum(method = :each, *args) {|*args| block} → enum
@@ -861,6 +912,7 @@ enum.each { |b| puts b }
 # protect an array from being modified by some_method
 a = [1, 2, 3]
 some_method(a.to_enum)
+
 =begin
 It is typical to call #to_enum when defining methods for a 
 generic Enumerable, 
