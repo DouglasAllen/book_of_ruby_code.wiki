@@ -102,10 +102,12 @@ TRUE
 Public Instance Methods
 obj !~ other → true or false
 
-Returns true if two objects do not match (using the =~ method), otherwise false.
+Returns true if two objects do not match (using the =~ method), 
+otherwise false.
 obj <=> other → 0 or nil
 
-Returns 0 if obj and other are the same object or obj == other, otherwise nil.
+Returns 0 if obj and other are the same object or obj == other, 
+otherwise nil.
 
 The <=> is used by various methods to compare objects, 
 for example Enumerable#sort, Enumerable#max etc.
