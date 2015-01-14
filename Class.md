@@ -33,7 +33,7 @@ n = Name.new
 
 # produces:
 
-#=> Creating a new Name
+Creating a new Name
 =begin
 Classes, modules, and objects are interrelated. 
 In the diagram that follows, 
