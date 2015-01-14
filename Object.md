@@ -14,7 +14,8 @@ we have chosen to document them here for clarity.
 
 When referencing constants in classes inheriting from Object you do not need 
 to use the full namespace. 
-For example, referencing File inside YourClass will find the top-level File class.
+For example, 
+referencing File inside YourClass will find the top-level File class.
 
 In the descriptions of Object’s methods, 
 the parameter symbol refers to a symbol, 
@@ -121,7 +122,8 @@ obj === other → true or false
 
 Case Equality – For class Object, 
 effectively the same as calling #==, 
-but typically overridden by descendants to provide meaningful semantics in case statements.
+but typically overridden by descendants 
+to provide meaningful semantics in case statements.
 obj =~ other → nil
 
 Pattern Match—Overridden by descendants 
@@ -153,7 +155,8 @@ s1.inspect          #=> "#<Klass:0x401b3a38 @str=\"Hi\">"
 s2.inspect          #=> "#<Klass:0x401b3998 @str=\"Hi\">"
 =begin
 This method may have class-specific behavior. 
-If so, that behavior will be documented under the #initialize_copy method of the class.
+If so, that behavior will be documented under the 
+#initialize_copy method of the class.
 define_singleton_method(symbol, method) → new_method
 define_singleton_method(symbol) { block } → proc
 
@@ -204,13 +207,16 @@ but not the objects they reference.
 dup copies the tainted state of obj.
 
 This method may have class-specific behavior. 
-If so, that behavior will be documented under the #initialize_copy method of the class.
+If so, that behavior will be documented under the 
+#initialize_copy method of the class.
 on dup vs clone¶ ↑
 
-In general, clone and dup may have different semantics in descendant classes. 
+In general, 
+clone and dup may have different semantics in descendant classes. 
 While clone is used to duplicate an object, 
 including its internal state, 
-dup typically uses the class of the descendant object to create the new instance.
+dup typically uses the class of the descendant object to 
+create the new instance.
 
 When using dup, 
 any modules that the object has been extended with will not be copied.
@@ -240,7 +246,8 @@ Creates a new Enumerator which will enumerate by calling method on obj,
 passing args if any.
 
 If a block is given, 
-it will be used to calculate the size of the enumerator without the need to iterate it 
+it will be used to calculate the size of the enumerator without the need 
+to iterate it 
 (see Enumerator#size).
 Examples¶ ↑
 =end
@@ -256,7 +263,8 @@ enum.each { |b| puts b }
 a = [1, 2, 3]
 some_method(a.to_enum)
 =begin
-It is typical to call #to_enum when defining methods for a generic Enumerable, 
+It is typical to call #to_enum when defining methods for a generic 
+Enumerable, 
 in case no block is passed.
 
 Here is such an example, 
@@ -292,11 +300,13 @@ eql?(other) → true or false
 Equality — At the Object level, 
 == returns true only if obj and other are the same object. 
 Typically, 
-this method is overridden in descendant classes to provide class-specific meaning.
+this method is overridden in descendant classes to provide 
+class-specific meaning.
 
 Unlike ==, 
 the equal? 
-method should never be overridden by subclasses as it is used to determine object identity 
+method should never be overridden by subclasses as it is used to 
+determine object identity 
 (that is, a.equal?(b) if and only if a is the same object as b):
 =end
 obj = "a"
@@ -309,7 +319,8 @@ obj.equal? obj    #=> true
 The eql? method returns true if obj and other refer to the same hash key. 
 This is used by Hash to test members for equality. 
 For objects of class Object, eql? is synonymous with ==. 
-Subclasses normally continue this tradition by aliasing eql? to their overridden == method, 
+Subclasses normally continue this tradition by aliasing eql? to their 
+overridden == method, 
 but there are exceptions. Numeric types, 
 for example, perform type conversion across ==, 
 but not across eql?, so:
@@ -372,9 +383,11 @@ This function must have the property that a.eql?(b) implies a.hash == b.hash.
 
 The hash value is used along with eql? 
 by the Hash class to determine if two objects reference the same hash key. 
-Any hash value that exceeds the capacity of a Fixnum will be truncated before being used.
+Any hash value that exceeds the capacity of a Fixnum will be 
+truncated before being used.
 
-The hash value for an object may not be identical across invocations or implementations of Ruby. 
+The hash value for an object may not be identical across invocations or 
+implementations of Ruby. 
 If you need a stable identifier across Ruby invocations and implementations 
 you will need to generate one with a custom method.
 
@@ -385,9 +398,11 @@ The default inspect shows the object’s class name,
 an encoding of the object id, 
 and a list of the instance variables and their values 
 (by calling inspect on each of them). 
-User defined classes should override this method to provide a better representation of obj. 
+User defined classes should override this method to provide a 
+better representation of obj. 
 When overriding this method, 
-it should return a string whose encoding is compatible with the default external encoding.
+it should return a string whose encoding is compatible with the 
+default external encoding.
 =end
 [ 1, 2, 3..4, 'five' ].inspect   #=> "[1, 2, 3..4, \"five\"]"
 Time.new.inspect                 #=> "2008-03-08 19:43:39 +0900"
@@ -405,7 +420,8 @@ Bar.new.inspect                  #=> "#<Bar:0x0300c868 @bar=1>"
 =begin
 instance_of?(class) → true or false
 
-Returns true if obj is an instance of the given class. See also Object#kind_of?.
+Returns true if obj is an instance of the given class. 
+See also Object#kind_of?.
 =end
 class A;     end
 class B < A; end
@@ -437,7 +453,8 @@ instance_variable_get(string) → obj
 
 Returns the value of the given instance variable, 
 or nil if the instance variable is not set. 
-The @ part of the variable name should be included for regular instance variables. 
+The @ part of the variable name should be included for 
+regular instance variables. 
 Throws a NameError exception if the supplied symbol is not valid 
 as an instance variable name. 
 String arguments are converted to symbols.
@@ -469,12 +486,14 @@ end
 fred = Fred.new('cat', 99)
 fred.instance_variable_set(:@a, 'dog')   #=> "dog"
 fred.instance_variable_set(:@c, 'cat')   #=> "cat"
-fred.inspect                             #=> "#<Fred:0x401b3da8 @a=\"dog\", @b=99, @c=\"cat\">"
+fred.inspect                             
+#=> "#<Fred:0x401b3da8 @a=\"dog\", @b=99, @c=\"cat\">"
 =begin
 instance_variables → array
 
 Returns an array of instance variable names for the receiver. 
-Note that simply defining an accessor does not create the corresponding instance variable.
+Note that simply defining an accessor does not 
+create the corresponding instance variable.
 =end
 class Fred
   attr_accessor :a1
@@ -599,7 +618,8 @@ object_id → integer
 
 Returns an integer identifier for obj.
 
-The same number will be returned on all calls to object_id for a given object, 
+The same number will be returned on all calls to object_id for a 
+given object, 
 and no two active objects will share an id.
 
 Note: that some objects of builtin classes are reused for optimization. 
@@ -783,14 +803,16 @@ taint → obj
 
 Mark the object as tainted.
 
-Objects that are marked as tainted will be restricted from various built-in methods. 
+Objects that are marked as tainted will be restricted from 
+various built-in methods. 
 This is to prevent insecure data, 
 such as command-line arguments or strings read from Kernel#gets, 
 from inadvertently compromising the user’s system.
 
 To check whether an object is tainted, use tainted?.
 
-You should only untaint a tainted object if your code has inspected it and 
+You should only untaint a tainted object if your code has 
+inspected it and 
 determined that it is safe. 
 To do so use untaint.
 
@@ -821,7 +843,8 @@ Creates a new Enumerator which will enumerate by calling method on obj,
 passing args if any.
 
 If a block is given, 
-it will be used to calculate the size of the enumerator without the need to iterate it 
+it will be used to calculate the size of the enumerator without the 
+need to iterate it 
 (see Enumerator#size).
 Examples¶ ↑
 =end
@@ -837,7 +860,8 @@ enum.each { |b| puts b }
 a = [1, 2, 3]
 some_method(a.to_enum)
 =begin
-It is typical to call #to_enum when defining methods for a generic Enumerable, 
+It is typical to call #to_enum when defining methods for a 
+generic Enumerable, 
 in case no block is passed.
 
 Here is such an example, with parameter passing and a sizing block:
@@ -869,9 +893,11 @@ enum.size # => 42
 to_s → string
 
 Returns a string representing obj. 
-The default to_s prints the object’s class and an encoding of the object id. 
+The default to_s prints the object’s class and an encoding of the 
+object id. 
 As a special case, 
-the top-level object that is the initial execution context of Ruby programs returns “main”.
+the top-level object that is the initial execution context of 
+Ruby programs returns “main”.
 
 trust → obj
 
