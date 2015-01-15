@@ -1,3 +1,5 @@
+[Home](https://github.com/DouglasAllen/book_of_ruby_code/wiki/_Home)
+
 ```ruby
 # http://www.rubyist.net/~slagell/ruby/localvars.html
 # local
@@ -6,7 +8,7 @@ $foo
 @foo
 #=> nil
 foo
-NameError: undefined local variable or method `foo' for main:Object
+NameError: undefined local variable or method 'foo' for main:Object
 
 # http://www.rubyist.net/~slagell/ruby/globalvars.html
 # global
