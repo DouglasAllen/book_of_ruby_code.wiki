@@ -2,6 +2,16 @@ Welcome to the book_of_ruby_code wiki!
 
 [Array](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Array)
 
+[Class](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Class)
+
+[Enumerable](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Enumerable)
+
+[Hash](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Hash)
+
+[Object](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Object)
+
+[Variables](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Variables)
+
 ```ruby
 # eval.rb
 line = ''
