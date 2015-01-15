@@ -1,4 +1,6 @@
-=== class Hash examples
+[Home](https://github.com/DouglasAllen/book_of_ruby_code/wiki/_Home)
+
+### class Hash examples
 ------------------------------------------
 ```Ruby
 grades = Hash.new
