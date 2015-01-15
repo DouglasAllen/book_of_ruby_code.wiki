@@ -1,4 +1,6 @@
-= module Enumerable examples
+[Home](https://github.com/DouglasAllen/book_of_ruby_code/wiki/_Home)
+
+== module Enumerable examples
 ```ruby
 #--------------------------------------------------------------------
     %w{ant bear cat}.all? {|word| word.length >= 3}   #=> true
