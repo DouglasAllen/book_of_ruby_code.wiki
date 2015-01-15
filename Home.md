@@ -50,3 +50,5 @@ print "\n"
 ruby> puts "Hello Ruby!
 
 ruby> "Hello Ruby!\n".send :display
+
+ruby> STDOUT.methods
