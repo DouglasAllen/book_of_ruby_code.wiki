@@ -4,4 +4,18 @@
 # http://www.rubyist.net/~slagell/ruby/arrays.html
 # http://www.techotopia.com/index.php/Understanding_Ruby_Arrays
 # http://www.techotopia.com/index.php/Advanced_Ruby_Arrays
+
+procs = []
+#=> []
+procs[1] = "Procs"
+#=> "Procs"
+procs[2] = "Blocks"
+#=> "Blocks"
+procs[3] = "Lambdas"
+#=> "Lambdas"
+procs.each {|ae| puts ae }
+#=> Procs
+#=> Blocks
+#=> Lambdas
+#=> [nil, "Procs", "Blocks", "Lambdas"]
 ```
