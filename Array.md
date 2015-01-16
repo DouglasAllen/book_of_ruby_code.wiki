@@ -18,4 +18,9 @@ procs.each {|ae| puts ae }
 #=> Blocks
 #=> Lambdas
 #=> [nil, "Procs", "Blocks", "Lambdas"]
+procs[4] = nil
+#=> nil
+procs
+#=> [nil, "Procs", "Blocks", "Lambdas", nil]
+
 ```
