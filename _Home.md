@@ -14,6 +14,8 @@ Welcome to the book_of_ruby_code wiki!
 
 [Object](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Object)
 
+[String](https://github.com/DouglasAllen/book_of_ruby_code/wiki/String)
+
 [Variables](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Variables)
 
 ```ruby
