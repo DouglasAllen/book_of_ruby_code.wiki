@@ -4,6 +4,8 @@ Welcome to the book_of_ruby_code wiki!
 
 [Class](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Class)
 
+[Comparable](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Comparable)
+
 [Enumerable](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Enumerable)
 
 [Exception](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Exception)
