@@ -6,6 +6,8 @@ Welcome to the book_of_ruby_code wiki!
 
 [Enumerable](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Enumerable)
 
+[Exception](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Exception)
+
 [Hash](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Hash)
 
 [Kernel](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Kernel)
@@ -13,6 +15,8 @@ Welcome to the book_of_ruby_code wiki!
 [Module](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Module)
 
 [Object](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Object)
+
+[Proc](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Proc)
 
 [Regexp](https://github.com/DouglasAllen/book_of_ruby_code/wiki/Regexp)
 
