@@ -1,8 +1,9 @@
-Rubylearning Day 02::
+[cat]   small domestic animal
+
+Rubylearning Day 02:: Beginning Sinatra
 
 [Home](https://github.com/DouglasAllen/book_of_ruby_code/wiki/_Home)
 
-###   Rubylearning Day 02   
 --------------------------------------------------------------------------------------------------------------
 ```Ruby
     require 'sinatra'
