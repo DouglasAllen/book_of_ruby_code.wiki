@@ -1,10 +1,4 @@
-[des]
-
-1.
- 
-99.
-
-`puts "h"`
+{des}
 
 [Home](https://github.com/DouglasAllen/book_of_ruby_code/wiki/_Home)
 
