@@ -1,3 +1,5 @@
+`puts "h"`
+
 [Home](https://github.com/DouglasAllen/book_of_ruby_code/wiki/_Home)
 
 ###   Rubylearning Day 02   
