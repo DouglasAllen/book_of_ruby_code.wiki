@@ -22,6 +22,7 @@ procs[4] = nil
 #=> nil
 procs
 #=> [nil, "Procs", "Blocks", "Lambdas", nil]
+######################################################
 # Array to Hash
 my_dazzling_array = [2, 5, 6, 7, 8, 9, 10, 15, 16, 17, 14, 20, 21]
 ei = Hash.new()
